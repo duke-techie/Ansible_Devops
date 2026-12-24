@@ -1,0 +1,20 @@
+---
+- name: bash via playbook
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: create script
+      command: touch /home/ubuntu/script.sh
+
+    - name: write content
+      shell: echo "#!/bin/bash" > /home/ubuntu/script.sh
+
+    - name: add command
+      shell: echo "free -g" >> /home/ubuntu/script.sh
+
+    - name: execute perm to script
+      command: chmod +x /home/ubuntu/script.sh
+
+    - name: execute script
+      command: /home/ubuntu/script.sh
